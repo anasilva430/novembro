@@ -1,0 +1,1022 @@
+---
+---
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulação de Orçamento Pessoal: 2 Anos e Objetivo</title>
+    
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script type="text/javascript">
+   // Inicialização com o Public Key (User ID)
+   (function() {
+       // O public key (User ID) fornecido
+       emailjs.init("d9d86G7bDE1WQ8eDy"); 
+   })();
+</script>
+    <style>
+        /* Estilos CSS VIBRANTES */
+        :root {
+            --primary-color: #007bff; /* Azul primário */
+            --secondary-color: #ffc107; /* Amarelo (Atenção) */
+            --accent-color: #28a745; /* Verde (Meta/Sucesso) */
+            --background-light: #e6f7ff; /* Azul muito claro */
+            --text-dark: #333;
+            --text-light: #fff;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--background-light), #ffffff);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .game-container {
+            background-color: var(--text-light);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+        h1 i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .start-screen, .question-screen, .result-screen {
+            display: none;
+        }
+        .active {
+            display: block;
+        }
+
+        /* Input e Label */
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+         input[type="text"], input[type="email"] { /* Adicionado input[type="email"] */
+            padding: 12px 15px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 8px;
+            width: calc(100% - 30px);
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+        input[type="text"]:focus, input[type="email"]:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.2);
+        }
+
+        /* Botões */
+        button {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            width: 100%;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        button:hover:not(:disabled) {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            box-shadow: none;
+            opacity: 0.7;
+        }
+
+        .option-button {
+            background-color: var(--accent-color);
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+        .option-button:hover:not(:disabled) {
+            background-color: #1e7e34;
+        }
+
+        /* Área de Questão */
+        .question-text {
+            font-size: 1.3em;
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: #e2f0fe;
+            border-left: 6px solid var(--primary-color);
+            border-radius: 8px;
+            white-space: pre-wrap;
+            text-align: left;
+            line-height: 1.6;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+        .question-text strong {
+            color: var(--primary-color);
+        }
+
+        /* Barra de Status e Timer */
+        .status-bar {
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 2px dashed var(--secondary-color);
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            background-color: #fff8e1;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        .status-item {
+            padding: 5px 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        .status-item i {
+            margin-right: 8px;
+            font-size: 1.3em;
+        }
+        .saldo-positive { color: var(--success-color); }
+        .saldo-negative { color: var(--danger-color); }
+        .stress-low { color: var(--success-color); }
+        .stress-medium { color: var(--warning-color); }
+        .stress-high { color: var(--danger-color); }
+
+        /* Barra de Progresso do Objetivo */
+        #goal-status {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            text-align: left;
+            font-size: 1em;
+        }
+        #goal-bar {
+            height: 15px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        #goal-progress {
+            height: 100%;
+            width: 0;
+            background-color: var(--accent-color);
+            transition: width 0.5s ease;
+        }
+        .phase-title {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+         .effect-text {
+            color: var(--danger-color);
+            font-style: italic;
+            margin-top: 15px;
+            font-size: 1em;
+            text-align: left;
+            background-color: #f8d7da;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 4px solid var(--danger-color);
+        }
+        
+        /* Estilos adicionais para a área de registo da equipa */
+        .team-member-input {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px dashed #ccc;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        .team-member-input input {
+            width: 100%;
+            margin-bottom: 0; /* Remover margem inferior para alinhamento */
+        }
+        .member-block {
+            margin-bottom: 20px;
+            border: 1px solid var(--accent-color);
+            padding: 15px;
+            border-radius: 10px;
+            background-color: #e6ffe6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1><i class="fas fa-rocket"></i> Simulação Orçamental: 2 Anos de Desafios</h1>
+        
+        <div id="start-screen" class="start-screen active">
+            <h2><i class="fas fa-users"></i> Registo de Equipa e Missão</h2>
+            
+            <label for="team-name"><i class="fas fa-users-cog"></i> Nome da Equipa:</label>
+            <input type="text" id="team-name" placeholder="Ex: Mestres das Finanças" required>
+            
+            <label for="member-email"><i class="fas fa-envelope"></i> E-mail de Contacto (Para envio de resultados):</label>
+            <input type="email" id="member-email" placeholder="email.aluno@exemplo.pt" required>
+            
+            <div id="member-container">
+                <div class="member-block">
+                    <label>Membro 1 (Obrigatório):</label>
+                    <div class="team-member-input">
+                        <input type="text" id="member1-name" placeholder="Nome Completo" required>
+                        <input type="text" id="member1-class" placeholder="Turma (Ex: 9º A)" required>
+                    </div>
+                </div>
+
+                <div class="member-block">
+                    <label>Membro 2 (Obrigatório):</label>
+                    <div class="team-member-input">
+                        <input type="text" id="member2-name" placeholder="Nome Completo" required>
+                        <input type="text" id="member2-class" placeholder="Turma (Ex: 9º A)" required>
+                    </div>
+                </div>
+
+                <div class="member-block" id="member3-block" style="display:none;">
+                    <label>Membro 3 (Opcional):</label>
+                    <div class="team-member-input">
+                        <input type="text" id="member3-name" placeholder="Nome Completo">
+                        <input type="text" id="member3-class" placeholder="Turma (Ex: 9º A)">
+                    </div>
+                </div>
+            </div>
+            
+            <button onclick="toggleMember3()"><i class="fas fa-plus-circle"></i> Adicionar/Remover Membro 3</button>
+
+            <hr style="margin: 30px 0; border-top: 1px solid #eee;">
+            
+            <h2><i class="fas fa-map-marker-alt"></i> Cenário da Simulação</h2>
+            <p>Os vossos desafios são gerir o orçamento de 24 meses e concretizar um <strong>Objetivo Financeiro Adicional</strong>.</p>
+            
+            <ul>
+                <li><i class="fas fa-money-bill-wave"></i> <strong>Receita Mensal Fixa (Salário Líquido):</strong> 1800 €</li>
+                <li><i class="fas fa-hand-holding-usd"></i> <strong>Despesa Fixa Essencial (Renda, Serviços):</strong> 1200 €</li>
+                <li><i class="fas fa-balance-scale"></i> <strong>Saldo Inicial após Despesas Fixas:</strong> 600 €</li>
+            </ul>
+
+            <button onclick="startGame()"><i class="fas fa-arrow-circle-right"></i> Iniciar Jogo e Plano de Ação</button>
+        </div>
+
+        <div id="question-screen" class="question-screen">
+            <div class="timer-score">
+                <span class="status-item"><i class="fas fa-clock"></i> Tempo: <span id="timer">00:00:00</span></span>
+            </div>
+            <div class="status-bar">
+                <span class="status-item"><i class="fas fa-coins"></i> Saldo Atual: <span id="saldo">600 €</span></span>
+                <span class="status-item"><i class="fas fa-frown"></i> Stress: <span id="stress">0</span></span>
+                <span class="status-item"><i class="fas fa-calendar-alt"></i> Mês: <span id="current-month">1</span> / 24</span>
+            </div>
+            
+            <div id="goal-status">
+                <i class="fas fa-bullseye"></i> **Objetivo Financeiro:** <span id="goal-name">A definir...</span> (Custo: <span id="goal-cost">0 €</span>)
+                <div id="goal-bar"><div id="goal-progress"></div></div>
+                Progresso: <span id="goal-collected">0 €</span> / <span id="goal-needed">0 €</span>
+            </div>
+
+            <div class="question-text" id="question-text"></div>
+            <div id="options-container">
+            </div>
+             <p id="effect-display" class="effect-text"></p>
+            <button id="next-button" class="disabled" disabled onclick="nextQuestion()"><i class="fas fa-forward"></i> Avançar para o Próximo Mês</button>
+        </div>
+
+        <div id="result-screen" class="result-screen">
+            <h2><i class="fas fa-trophy"></i> Fim da Simulação (24 Meses)</h2>
+            <div id="result-details"></div>
+            <button onclick="sendResults()"><i class="fas fa-paper-plane"></i> Enviar Resultados por Email</button>
+            <p id="email-note" style="margin-top: 15px; font-size: 0.9em; color: #555;">(Os resultados serão enviados automaticamente para o e-mail do grupo e para a docente ana.silva.430@aemlaranjeira.pt)</p>
+        </div>
+    </div>
+
+<script>
+        // Array de eventos e variáveis globais (mantidos)
+        const planningEvents = [
+             {
+                q: "<div class='phase-title'><i class='fas fa-calculator'></i> FASE I: PLANIFICAÇÃO (Mês 1)</div> \nO vosso objetivo é concretizar o sonho de fazer uma grande Viagem Familiar daqui a 20 meses. Estima-se um custo de 3500 €. Qual é a vossa primeira decisão?",
+                options: [
+                    { text: "Opção A: Alocar 300€ para o Fundo de Emergência e depois começar a poupar para o OF.", effect: { saldo: -300, stress: -5, next_step: 'fe' } },
+                    { text: "Opção B: Alocar os 600€ iniciais diretamente para o objetivo, ignorando o Fundo de Emergência.", effect: { saldo: -600, stress: +10, next_step: 'no_fe' } }
+                ],
+                correctAnswerIndex: 0
+            },
+            {
+                q: "<div class='phase-title'><i class='fas fa-chart-pie'></i> FASE I: PLANIFICAÇÃO (Mês 2)</div> \nEstabelecido o objetivo de 3500€ em 20 meses, quanto precisam de poupar mensalmente (3500€ / 20 meses)? O vosso saldo neste mês é de 600€ - (Poupança FE do mês anterior, se houver).",
+                options: [
+                    { text: "Opção A: Poupar 175€/mês (3500/20) alocando para uma Conta Poupança (0% juro).", effect: { monthly: 175, stress: -2, method: 'Poupança' } },
+                    { text: "Opção B: Poupar 150€/mês. Esperam conseguir o resto com bónus extra. (150€ é insuficiente).", effect: { monthly: 150, stress: +5, method: 'Poupança' } },
+                    { text: "Opção C: Investir 175€/mês num ETF de baixo risco (rendimento anual estimado de 5%).", effect: { monthly: 175, stress: -5, method: 'Investimento' } }
+                ],
+                correctAnswerIndex: 2
+            },
+             {
+                q: "<div class='phase-title'><i class='fas fa-hand-holding-usd'></i> FASE I: PLANIFICAÇÃO (Mês 3)</div> \nUm familiar oferece um empréstimo de 3500€ com juros baixos (2% TAEG, pago em 20 meses). O que decide fazer?",
+                options: [
+                    { text: "Opção A: Aceitar o empréstimo para ter o dinheiro logo (Prestação mensal 177,95€, Custo Total 3559€).", effect: { credit_payment: 177.95, credit_total: 3559, stress: +5, method: 'Credito' } },
+                    { text: "Opção B: Recusar e manter o plano de poupança/investimento de 175€/mês.", effect: { stress: -5 } }
+                ],
+                correctAnswerIndex: 1
+            },
+            {
+                q: "<div class='phase-title'><i class='fas fa-check'></i> FASE I: PLANIFICAÇÃO (Mês 4)</div> \nDecisão final: Após 3 meses de planeamento, o vosso saldo a poupar/investir é de 175€ (se optaram por poupar). Agora, alocam 175€ para o OF e 100€ para o FE (se tiverem). Sobram 325€ no saldo.",
+                options: [
+                    { text: "Opção A: Confirmar a alocação do Fundo de Emergência (100€) e do Objetivo (175€).", effect: { fe_topup: 100, goal_aloc: 175, stress: -5 } },
+                    { text: "Opção B: Gastar os 100€ do Fundo de Emergência num lazer extra (Stress +15).", effect: { fe_topup: 0, goal_aloc: 175, stress: +15 } }
+                ],
+                correctAnswerIndex: 0
+            },
+        ];
+        
+        const monthlyEvents = [ /* ... O conteúdo dos 20 eventos mensais está aqui ... */
+            // Eventos do Mês 5 ao Mês 24
+            {
+                q: "Mês 5: Um dos vossos eletrodomésticos mais importantes avaria. A reparação urgente custa 300€. Como paga?",
+                options: [
+                    { text: "Opção A: Usa o Fundo de Emergência (Se tiver). (Stress 0).", effect: { saldo: -300, stress: 0, required_fund: 300 } },
+                    { text: "Opção B: Paga do saldo atual e fica com pouco dinheiro para o mês. (Stress +15).", effect: { saldo: -300, stress: +15 } }
+                ],
+                correctAnswerIndex: 0
+            },
+            {
+                q: "Mês 6: O casal concorda em reduzir os gastos com restaurantes. Conseguem poupar 120€ no orçamento de alimentação.",
+                options: [
+                    { text: "Opção A: Aloca os 120€ extra para o Objetivo Financeiro. (+120€ Progresso).", effect: { saldo: 0, stress: -5, goal_bonus: 120 } },
+                    { text: "Opção B: Gasta os 120€ extra em compras supérfluas. (Stress +10).", effect: { saldo: 0, stress: +10 } }
+                ],
+                correctAnswerIndex: 0
+            },
+            {
+                q: "Mês 7: Surge uma dívida de cartão de crédito 'esquecida' de 400€ com juros altos. O que faz?",
+                options: [
+                    { text: "Opção A: Paga integralmente a dívida (400€).", effect: { saldo: -400, stress: -10 } },
+                    { text: "Opção B: Paga apenas o mínimo (50€) e incorre em mais juros.", effect: { saldo: -50, stress: +15, next_penalty: 'high_interest_cc' } }
+                ],
+                correctAnswerIndex: 0
+            },
+            {
+                q: "Mês 8: Recebe uma oferta de trabalho freelancer de 500€, mas é preciso dedicação extra nas noites. Aceita?",
+                options: [
+                    { text: "Opção A: Sim, aceita e aloca 50% para o OF. (+500€ Saldo, +250€ Progresso, Stress -5).", effect: { saldo: +500, stress: -5, goal_bonus: 250 } },
+                    { text: "Opção B: Não, prefere descansar e não tem stress extra. (Stress 0).", effect: { saldo: 0, stress: 0 } }
+                ],
+                correctAnswerIndex: 0
+            },
+            {
+                q: "Mês 9: O custo da creche do filho aumenta 50€ fixos mensais a partir de agora.",
+                options: [
+                    { text: "Opção A: Aceita e ajusta o orçamento (-50€ Saldo Mensal nos próximos meses).", effect: { saldo: -50, stress: +5, next_penalty: 'fixed_increase' } },
+                    { text: "Opção B: Tenta ignorar o aumento na esperança de que não se note. (Stress +15).", effect: { saldo: 0, stress: +15 } }
+                ],
+                correctAnswerIndex: 0
+            },
+            {
+                q: "Mês 10: O casal poupou algum dinheiro. Decide mantê-lo na conta à ordem (0% juro) ou colocá-lo num Depósito a Prazo (4% juro, 500€)?",
+                options: [
+                    { text: "Opção A: Deixar na conta à ordem. (Stress +5).", effect: { saldo: 0, stress: +5 } },
+                    { text: "Opção B: Colocar 500€ em Depósito a Prazo. (Stress -5, Bónus de Juros no Mês 24).", effect: { saldo: -500, stress: -5, next_bonus: 'deposito_bonus' } }
+                ],
+                correctAnswerIndex: 1
+            },
+            {
+                q: "Mês 11: Há uma oportunidade de comprar um bem necessário em segunda mão, poupando 150€.",
+                options: [
+                    { text: "Opção A: Compra o bem em segunda mão, poupando 150€.", effect: { saldo: +150, stress: -5 } },
+                    { text: "Opção B: Compra novo para ter a garantia total, gastando 150€ a mais.", effect: { saldo: -150, stress: +5 } }
+                ],
+                correctAnswerIndex: 0
+            },
+            {
+                q: "Mês 12: É Natal. Decidem gastar um máximo de 300€ em presentes ou 800€ sem preocupação?",
+                options: [
+                    { text: "Opção A: Orçamentar e limitar a 300€.", effect: { saldo: -300, stress: -5 } },
+                    { text: "Opção B: Gastar 800€ sem preocupação.", effect: { saldo: -800, stress: +10 } }
+                ],
+                correctAnswerIndex: 0
+            },
+            {
+                q: "Mês 13: O casal tem que pagar o Imposto Municipal sobre Imóveis (IMI) de 400€. Não o provisionaram (guardaram) mensalmente.",
+                options: [
+                    { text: "Opção A: Paga os 400€ do saldo atual, prejudicando a poupança do OF.", effect: { saldo: -400, stress: +15 } },
+                    { text: "Opção B: Pede um mini-crédito para pagar o IMI (400€ + 50€ juros).", effect: { saldo: -50, stress: +20, next_penalty: 'loan_debt_imi' } }
+                ],
+                correctAnswerIndex: 0
+            },
+            {
+                q: "Mês 14: Recebem um reembolso de IRS inesperado de 200€. O que faz com o dinheiro?",
+                options: [
+                    { text: "Opção A: Coloca 100€ no Fundo de Emergência e 100€ no Objetivo Financeiro.", effect: { saldo: 0, stress: -5, fe_bonus: 100, goal_bonus: 100 } },
+                    { text: "Opção B: Gasta os 200€ num fim de semana fora.", effect: { saldo: 0, stress: +10 } }
+                ],
+                correctAnswerIndex: 0
+            },
+            {
+                q: "Mês 15: O custo dos transportes públicos aumenta 30€. O que faz?",
+                options: [
+                    { text: "Opção A: Aceita o aumento (30€), mas decide vender uma subscrição de TV extra que não usa (+15€ saldo).", effect: { saldo: -15, stress: -2 } },
+                    { text: "Opção B: Ignora o aumento e não corta despesas noutros lados.", effect: { saldo: -30, stress: +5 } }
+                ],
+                correctAnswerIndex: 0
+            },
+            {
+                q: "Mês 16: O banco oferece um cartão de crédito com limite alto, mas juros de 25% TAEG. Aceita?",
+                options: [
+                    { text: "Opção A: Não aceita o cartão e evita a tentação de dívidas. (Stress -5).", effect: { saldo: 0, stress: -5 } },
+                    { text: "Opção B: Aceita o cartão 'para emergências', mas há risco de uso indevido. (Stress +10).", effect: { saldo: 0, stress: +10 } }
+                ],
+                correctAnswerIndex: 0
+            },
+            {
+                q: "Mês 17: O casal decide vender alguns bens não essenciais online, ganhando 150€.",
+                options: [
+                    { text: "Opção A: Usa os 150€ para aumentar o progresso do Objetivo Financeiro.", effect: { saldo: 0, stress: -5, goal_bonus: 150 } },
+                    { text: "Opção B: Gasta os 150€ num restaurante de luxo.", effect: { saldo: 0, stress: +10 } }
+                ],
+                correctAnswerIndex: 0
+            },
+            {
+                q: "Mês 18: Surge uma doença inesperada que custa 180€ em medicamentos e consultas não cobertas.",
+                options: [
+                    { text: "Opção A: Usa o Fundo de Emergência (Se tiver). (Stress 0).", effect: { saldo: -180, stress: 0, required_fund: 180 } },
+                    { text: "Opção B: Pede dinheiro emprestado a amigos/família. (Stress +15).", effect: { saldo: 0, stress: +15 } }
+                ],
+                correctAnswerIndex: 0
+            },
+            {
+                q: "Mês 19: O casal está stressado com o trabalho e pondera gastar 300€ num spa de luxo.",
+                options: [
+                    { text: "Opção A: Opta por atividades de lazer gratuitas/baratas (Stress -5).", effect: { saldo: 0, stress: -5 } },
+                    { text: "Opção B: Vai ao spa de luxo (300€). (Stress +10).", effect: { saldo: -300, stress: +10 } }
+                ],
+                correctAnswerIndex: 0
+            },
+            {
+                q: "Mês 20: Faltam 4 meses para o objetivo. O progresso está a 80%. O que decide fazer?",
+                options: [
+                    { text: "Opção A: Aumentar a poupança mensal do OF de 175€ para 250€ nos últimos 4 meses.", effect: { monthly_increase: 75, stress: +5, goal_aloc_override: 250 } },
+                    { text: "Opção B: Não faz nada e espera que a sorte ajude. (Stress +10).", effect: { monthly_increase: 0, stress: +10 } }
+                ],
+                correctAnswerIndex: 0
+            },
+            {
+                q: "Mês 21: Há uma boa notícia! O governo anuncia um bónus energético de 100€.",
+                options: [
+                    { text: "Opção A: Coloca os 100€ diretamente no Objetivo Financeiro.", effect: { saldo: +100, stress: -5, goal_bonus: 100 } },
+                    { text: "Opção B: Gasta os 100€ em jantares fora.", effect: { saldo: +100, stress: +5 } }
+                ],
+                correctAnswerIndex: 0
+            },
+            {
+                q: "Mês 22: Recebe uma multa de estacionamento de 70€. Paga de imediato ou deixa acumular?",
+                options: [
+                    { text: "Opção A: Paga de imediato (70€).", effect: { saldo: -70, stress: 0 } },
+                    { text: "Opção B: Deixa acumular. No próximo mês serão 100€.", effect: { saldo: 0, stress: +10, next_penalty: 'late_fine' } }
+                ],
+                correctAnswerIndex: 0
+            },
+            {
+                q: "Mês 23: O vosso carro precisa de manutenção (150€) para a viagem planeada. Como paga?",
+                options: [
+                    { text: "Opção A: Usa o Fundo de Emergência ou saldo disponível (150€).", effect: { saldo: -150, stress: 0 } },
+                    { text: "Opção B: Ignora a manutenção para não gastar e reza para correr bem. (Stress +15).", effect: { saldo: 0, stress: +15 } }
+                ],
+                correctAnswerIndex: 0
+            },
+            {
+                q: "Mês 24: FIM DA SIMULAÇÃO. Avaliação final do Objetivo Financeiro. Qual a decisão?",
+                options: [
+                    { text: "Opção A: Concluir o Objetivo com o montante acumulado (sucesso/falha será calculado).", effect: { end_event: 'final_goal' } },
+                    { text: "Opção B: Pedir um empréstimo de última hora para cobrir o défice (Stress +30, Dívida).", effect: { end_event: 'final_credit' } }
+                ],
+                correctAnswerIndex: 0
+            }
+        ];
+        
+        const allEvents = planningEvents.concat(monthlyEvents);
+        const TOTAL_MONTHS = 24;
+
+        // Variáveis do Jogo
+        let currentMonth = 0;
+        let saldo = 600;
+        let stress = 0;
+        let emergencyFund = 0;
+        let score = 0;
+        let isAnswered = false;
+        let currentPenalties = [];
+        let startTime;
+        let timerInterval;
+
+        // Variáveis do Objetivo
+        let targetGoal = 0; 
+        let targetMonthlySaving = 0; 
+        let targetProgress = 0; 
+        let goalAchieved = false;
+        let goalMethod = ''; 
+        let creditTotalCost = 0; 
+        let creditMonthlyPayment = 0; 
+        let investmentReturn = 0;
+        
+        // NOVAS VARIÁVEIS DE REGISTO DA EQUIPA
+        let teamName = "";
+        let teamMembers = [];
+        let memberEmail = ""; // NOVO
+
+        // Elementos do DOM (mantidos e ajustados)
+        const startScreen = document.getElementById('start-screen');
+        const questionScreen = document.getElementById('question-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const nextButton = document.getElementById('next-button');
+        const timerElement = document.getElementById('timer');
+        const saldoElement = document.getElementById('saldo');
+        const stressElement = document.getElementById('stress');
+        const monthElement = document.getElementById('current-month');
+        const effectDisplay = document.getElementById('effect-display');
+        const goalNameElement = document.getElementById('goal-name');
+        const goalCostElement = document.getElementById('goal-cost');
+        const goalCollectedElement = document.getElementById('goal-collected');
+        const goalNeededElement = document.getElementById('goal-needed');
+        const goalProgressElement = document.getElementById('goal-progress');
+
+
+        // Funções de formato
+        function formatTime(ms) {
+            const totalSeconds = Math.floor(ms / 1000);
+            const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+            const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+            const seconds = String(totalSeconds % 60).padStart(2, '0');
+            return `${hours}:${minutes}:${seconds}`;
+        }
+        function formatCurrency(value) {
+            return value.toFixed(2).replace('.', ',') + ' €';
+        }
+        
+        // FUNÇÃO DE CRONÓMETRO 
+        function updateTimer() {
+            const elapsedTime = Date.now() - startTime;
+            timerElement.textContent = formatTime(elapsedTime);
+        }
+
+        // Função para mostrar/esconder o 3º membro
+        function toggleMember3() {
+            const member3Block = document.getElementById('member3-block');
+            const button = document.querySelector('button[onclick="toggleMember3()"]');
+            
+            if (member3Block.style.display === 'none') {
+                member3Block.style.display = 'block';
+                button.innerHTML = '<i class="fas fa-minus-circle"></i> Remover Membro 3';
+                document.getElementById('member3-name').required = true;
+                document.getElementById('member3-class').required = true;
+            } else {
+                member3Block.style.display = 'none';
+                button.innerHTML = '<i class="fas fa-plus-circle"></i> Adicionar Membro 3';
+                // Limpar campos e remover 'required' para não bloquear o início
+                document.getElementById('member3-name').value = '';
+                document.getElementById('member3-class').value = '';
+                document.getElementById('member3-name').required = false;
+                document.getElementById('member3-class').required = false;
+            }
+        }
+        window.toggleMember3 = toggleMember3;
+
+        // 1. INICIAR O JOGO (Lógica de validação e recolha de dados atualizada)
+        function startGame() {
+            teamName = document.getElementById('team-name').value.trim();
+            memberEmail = document.getElementById('member-email').value.trim(); // NOVO: Recolha do email
+            const member1Name = document.getElementById('member1-name').value.trim();
+            const member1Class = document.getElementById('member1-class').value.trim();
+            const member2Name = document.getElementById('member2-name').value.trim();
+            const member2Class = document.getElementById('member2-class').value.trim();
+            const member3Name = document.getElementById('member3-name').value.trim();
+            const member3Class = document.getElementById('member3-class').value.trim();
+            
+            // 1. Validação de campos obrigatórios
+            if (teamName === "" || memberEmail === "" || member1Name === "" || member1Class === "" || member2Name === "" || member2Class === "") {
+                alert("Por favor, preencha o Nome da Equipa, o E-mail de Contacto, e o Nome e Turma dos Membros 1 e 2.");
+                return;
+            }
+            
+            // 2. Recolha dos membros
+            teamMembers = [
+                { name: member1Name, class: member1Class },
+                { name: member2Name, class: member2Class }
+            ];
+
+            if (document.getElementById('member3-block').style.display !== 'none' && member3Name !== "" && member3Class !== "") {
+                 teamMembers.push({ name: member3Name, class: member3Class });
+            } else if (document.getElementById('member3-block').style.display !== 'none' && (member3Name === "" || member3Class === "")) {
+                 alert("Por favor, preencha o Nome e a Turma do Membro 3 ou remova o campo opcional.");
+                 return;
+            }
+            
+            // 3. Inicialização das variáveis do jogo (mantida)
+            saldo = 600;
+            stress = 0;
+            emergencyFund = 0;
+            score = 0;
+            currentMonth = 0;
+            currentPenalties = [];
+            targetGoal = 3500;
+            targetMonthlySaving = 0;
+            targetProgress = 0;
+            goalAchieved = false;
+            goalMethod = 'Nenhum'; 
+            creditTotalCost = 0;
+            creditMonthlyPayment = 0;
+            investmentReturn = 0;
+
+            startScreen.classList.remove('active');
+            questionScreen.classList.add('active');
+
+            startTime = Date.now();
+            timerInterval = setInterval(updateTimer, 1000);
+
+            updateGoalStatus();
+            updateStatusBar();
+            loadEvent();
+        }
+
+        // Funções de jogo (mantidas da versão 3.0)
+        function updateStatusBar() {
+            saldoElement.textContent = formatCurrency(saldo);
+            saldoElement.className = saldo < 0 ? 'status-item saldo-negative' : 'status-item saldo-positive';
+            stressElement.textContent = stress;
+            stressElement.className = stress >= 30 ? 'status-item stress-high' : stress >= 10 ? 'status-item stress-medium' : 'status-item stress-low';
+            monthElement.textContent = currentMonth + 1;
+        }
+
+        function updateGoalStatus() {
+            goalNameElement.textContent = "Viagem Familiar";
+            goalCostElement.textContent = formatCurrency(targetGoal);
+            goalCollectedElement.textContent = formatCurrency(targetProgress);
+            goalNeededElement.textContent = formatCurrency(targetGoal);
+            
+            const percentage = Math.min(100, (targetProgress / targetGoal) * 100);
+            goalProgressElement.style.width = percentage.toFixed(0) + '%';
+        }
+        
+        function loadEvent() {
+            if (currentMonth >= TOTAL_MONTHS) {
+                endGame();
+                return;
+            }
+            
+            applyMonthlyLogistics(); 
+
+            const currentEvent = allEvents[currentMonth];
+            questionText.innerHTML = `**${currentEvent.q}**`;
+           
+            optionsContainer.innerHTML = '';
+            effectDisplay.textContent = '';
+            nextButton.classList.add('disabled');
+            nextButton.disabled = true;
+            isAnswered = false;
+
+            currentEvent.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option.text;
+                button.classList.add('option-button');
+                button.onclick = () => selectDecision(index, currentEvent.correctAnswerIndex, option.effect);
+                optionsContainer.appendChild(button);
+            });
+            updateStatusBar();
+        }
+
+        function applyMonthlyLogistics() {
+            let logText = "";
+            let logPenalty = 0;
+            let logStress = 0;
+
+            if (goalMethod === 'Credito' && creditMonthlyPayment > 0) {
+                saldo -= creditMonthlyPayment;
+                logPenalty -= creditMonthlyPayment;
+                logText += `\n🚨 PAGAMENTO: Prestação mensal do crédito (${formatCurrency(creditMonthlyPayment)}).`;
+            } else if (targetMonthlySaving > 0) {
+                saldo -= targetMonthlySaving;
+                targetProgress += targetMonthlySaving;
+                logPenalty -= targetMonthlySaving;
+                logText += `\n🎯 POUPEI: Alocado ${formatCurrency(targetMonthlySaving)} para o Objetivo Financeiro.`;
+            }
+
+            if (currentPenalties.includes('loan_debt_imi')) {
+                saldo -= 60;
+                logPenalty -= 60;
+                logStress += 10;
+                logText += "\n🚨 DÍVIDA: Prestação do mini-crédito do IMI (-60€, +10 Stress).";
+            }
+            if (currentPenalties.includes('high_interest_cc')) {
+                saldo -= 75;
+                logPenalty -= 75;
+                logStress += 10;
+                logText += "\n🚨 DÍVIDA: Juros altos de Cartão de Crédito (-75€, +10 Stress).";
+            }
+            if (currentPenalties.includes('fixed_increase')) {
+                 saldo -= 50;
+                 logPenalty -= 50;
+                 logText += "\n⚠️ DESPESA FIXA: Custo da creche (+50€).";
+            }
+            
+            if (logText.length > 0) {
+                 const currentQ = allEvents[currentMonth].q;
+                 allEvents[currentMonth].q = `<div style="background-color: #ffe0e0; padding: 10px; border-radius: 5px; margin-bottom: 10px; border-left: 5px solid var(--danger-color);">**LOGÍSTICA MENSAL AUTOMÁTICA:** ${logText}</div>\n${currentQ}`;
+            }
+            
+            stress += logStress;
+            currentPenalties = currentPenalties.filter(p => p !== 'late_fine'); 
+
+            updateGoalStatus();
+        }
+
+        function selectDecision(selectedIndex, correctAnswerIndex, effect) {
+            if (isAnswered) return;
+
+            isAnswered = true;
+            const isCorrect = selectedIndex === correctAnswerIndex;
+            const optionButtons = optionsContainer.querySelectorAll('.option-button');
+
+            saldo += effect.saldo || 0;
+            stress += effect.stress || 0;
+            
+            let effectMessage = `**Efeito da Decisão:** Saldo: ${effect.saldo ? (effect.saldo >= 0 ? '+' : '') + formatCurrency(effect.saldo) : '0,00 €'}. Stress: ${effect.stress ? (effect.stress >= 0 ? '+' : '') + effect.stress : '0'}.`;
+
+            // Lógica Específica da Fase I (Planeamento)
+            if (currentMonth < 4) {
+                if (effect.next_step === 'fe') emergencyFund += 300;
+                if (effect.next_step === 'no_fe') saldo += 600; 
+                
+                if (effect.method === 'Poupança' || effect.method === 'Investimento') {
+                    targetMonthlySaving = effect.monthly;
+                    goalMethod = effect.method;
+                    effectMessage += `\n- **Plano de Poupança/Investimento:** ${formatCurrency(targetMonthlySaving)}/mês. Método: ${goalMethod}.`;
+                }
+                if (effect.method === 'Credito') {
+                    goalMethod = effect.method;
+                    creditMonthlyPayment = effect.credit_payment;
+                    creditTotalCost = effect.credit_total;
+                    effectMessage += `\n- **Plano de Crédito:** Prestação mensal ${formatCurrency(creditMonthlyPayment)}. Custo Total: ${formatCurrency(creditTotalCost)}.`;
+                }
+                
+                if (effect.fe_topup) {
+                    saldo -= effect.fe_topup;
+                    emergencyFund += effect.fe_topup;
+                    effectMessage += `\n- **Alocação FE:** ${formatCurrency(effect.fe_topup)} alocado. Saldo FE: ${formatCurrency(emergencyFund)}.`;
+                }
+                if (effect.goal_aloc) {
+                    saldo -= effect.goal_aloc;
+                    targetProgress += effect.goal_aloc;
+                    effectMessage += `\n- **Alocação OF:** ${formatCurrency(effect.goal_aloc)} alocado. Progresso: ${formatCurrency(targetProgress)}.`;
+                }
+            } 
+            
+            // Lógica Específica da Fase II (Eventos Mensais)
+            else {
+                if (effect.required_fund) {
+                    const required = effect.required_fund;
+                    if (emergencyFund >= required) {
+                        emergencyFund -= required;
+                        saldo += required; 
+                        effectMessage += `\n- **Fundo de Emergência usado:** ${formatCurrency(required)}. Restante FE: ${formatCurrency(emergencyFund)}.`;
+                    } else {
+                        stress += 20;
+                        effectMessage += `\n- **Alerta:** FE insuficiente. Stress +20.`;
+                    }
+                }
+                
+                if (effect.goal_bonus) {
+                    targetProgress += effect.goal_bonus;
+                    effectMessage += `\n- **Bónus OF:** ${formatCurrency(effect.goal_bonus)} adicionado ao Objetivo.`;
+                }
+                if (effect.fe_bonus) {
+                    emergencyFund += effect.fe_bonus;
+                    effectMessage += `\n- **Bónus FE:** ${formatCurrency(effect.fe_bonus)} adicionado ao FE.`;
+                }
+                
+                if (effect.monthly_increase) {
+                    targetMonthlySaving += effect.monthly_increase;
+                    effectMessage += `\n- **Ajuste:** Poupança mensal aumentada em ${formatCurrency(effect.monthly_increase)}.`;
+                }
+                if (effect.goal_aloc_override) {
+                    targetMonthlySaving = effect.goal_aloc_override;
+                    effectMessage += `\n- **Override:** Nova Poupança Mensal: ${formatCurrency(effect.goal_aloc_override)}.`;
+                }
+
+                if (effect.next_penalty) currentPenalties.push(effect.next_penalty);
+                if (effect.next_bonus === 'deposito_bonus') currentPenalties.push('deposito_bonus');
+                
+                if (effect.end_event) endGame(); 
+            }
+            
+            optionButtons.forEach((btn, index) => {
+                btn.disabled = true;
+                if (index === selectedIndex) {
+                    btn.style.backgroundColor = isCorrect ? 'var(--success-color)' : 'var(--danger-color)';
+                } else {
+                     btn.style.backgroundColor = '#ccc';
+                }
+            });
+
+            if (isCorrect) score++;
+
+            effectDisplay.innerHTML = effectMessage;
+            nextButton.classList.remove('disabled');
+            nextButton.disabled = false;
+            updateGoalStatus();
+            updateStatusBar();
+        }
+
+        function nextQuestion() {
+            saldo += 600; 
+            currentMonth++;
+            loadEvent();
+        }
+
+        function endGame() {
+            clearInterval(timerInterval);
+            const elapsedTime = Date.now() - startTime;
+            const finalTime = formatTime(elapsedTime);
+            
+            let goalResult = "Não Aplicável (Crédito ou Poupança Fracassada)";
+            let finalGoalAchieved = false;
+            let finalGoalCost = targetGoal;
+            
+            if (goalMethod === 'Investimento') {
+                const interestEarned = targetProgress * 0.05 * (20/12); 
+                targetProgress += interestEarned;
+                investmentReturn = interestEarned;
+            }
+            
+            if (currentPenalties.includes('deposito_bonus')) {
+                saldo += 515;
+                stress -= 5;
+            }
+            
+            if (goalMethod === 'Poupança' || goalMethod === 'Investimento') {
+                if (targetProgress >= targetGoal) {
+                    finalGoalAchieved = true;
+                    goalResult = `✅ Sucesso! Concretizou o objetivo de ${formatCurrency(targetGoal)} com ${formatCurrency(targetProgress)} acumulados.`;
+                    saldo += targetProgress - targetGoal;
+                    finalGoalCost = targetGoal;
+                } else {
+                    goalResult = `❌ Falhou! Atingiu apenas ${formatCurrency(targetProgress)} de ${formatCurrency(targetGoal)}.`;
+                    saldo += targetProgress;
+                    stress += 25;
+                }
+            } else if (goalMethod === 'Credito') {
+                finalGoalAchieved = true; 
+                goalResult = `⚠️ Sucesso com Custo! Concretizou o objetivo via Crédito (Custo Total: ${formatCurrency(creditTotalCost)}).`;
+                finalGoalCost = creditTotalCost;
+            }
+            
+            questionScreen.classList.remove('active');
+            resultScreen.classList.add('active');
+
+            let finalAssessment;
+            if (saldo >= 0 && stress <= 15) {
+                finalAssessment = `<i class='fas fa-check-circle' style='color: var(--success-color);'></i> **Mestre Financeiro!** Orçamento saudável e stress baixo.`;
+            } else if (saldo >= 0 && stress <= 35) {
+                finalAssessment = `<i class='fas fa-exclamation-triangle' style='color: var(--warning-color);'></i> **Bom, mas Riscado!** Saldo positivo, mas stress elevado.`;
+            } else {
+                finalAssessment = `<i class='fas fa-times-circle' style='color: var(--danger-color);'></i> **Perigo!** Orçamento negativo ou stress insustentável.`;
+            }
+
+            // Formatação dos nomes dos membros para o resultado
+            let membersList = teamMembers.map(m => `${m.name} (${m.class})`).join('\n* ');
+
+            const resultDetails = `
+Nome da Equipa: **${teamName}**
+
+---
+<i class='fas fa-users-cog' style='color: var(--primary-color);'></i> **Membros da Equipa:**
+* ${membersList}
+
+---
+<i class='fas fa-chart-line' style='color: var(--primary-color);'></i> **RESULTADO DA SIMULAÇÃO (24 MESES):**
+* **Avaliação Geral:** ${finalAssessment}
+* **Saldo Final da Conta:** ${formatCurrency(saldo)}
+* **Nível de Stress Acumulado:** ${stress}
+* **Fundo de Emergência Restante:** ${formatCurrency(emergencyFund)}
+* **Decisões Responsáveis:** ${score} / ${allEvents.length}
+
+---
+<i class='fas fa-plane-departure' style='color: var(--accent-color);'></i> **OBJETIVO 'VIAGEM FAMILIAR' (3500€):**
+* **Método Escolhido:** ${goalMethod}
+* **Resultado do Objetivo:** ${goalResult}
+* **Custo Real do Objetivo:** ${formatCurrency(finalGoalCost)}
+* **Rendimento de Investimento (se aplicável):** ${formatCurrency(investmentReturn)}
+            `;
+
+            document.getElementById('result-details').innerHTML = resultDetails;
+        }
+
+        // 6. Enviar Resultados (AGORA COM EMAILJS INTEGRADO)
+        function sendResults() {
+             // Garante que o botão só é clicado uma vez
+             const sendButton = document.querySelector('button[onclick="sendResults()"]');
+             sendButton.disabled = true;
+             sendButton.textContent = 'A enviar resultados...';
+             
+             const finalTime = timerElement.textContent;
+             const finalSaldo = formatCurrency(saldo);
+             const membersList = teamMembers.map(m => `${m.name} (${m.class})`).join('; ');
+             const finalAssessment = document.getElementById('result-details').innerText; // Captura todo o texto formatado
+
+             const templateParams = {
+                 team_name: teamName,
+                 member_email: memberEmail, // Email do aluno (destinatário 1)
+                 docente_email: 'ana.silva.430@aemlaranjeira.pt', // Email da professora (destinatário 2)
+                 members_list: membersList,
+                 final_score: `${score} / ${allEvents.length}`,
+                 final_time: finalTime,
+                 final_saldo: finalSaldo,
+                 final_stress: stress,
+                 detailed_results: finalAssessment, // Passa todo o bloco de texto formatado
+                 winning_criteria: `Pontuação: ${score}. Tempo: ${finalTime}. Saldo: ${finalSaldo}. Stress: ${stress}.`
+             };
+
+             // IDs fornecidos: service_wi13tin, template_zknw03o
+             const serviceID = 'service_wi13tin'; 
+             const templateID = 'template_zknw03o'; 
+             
+             emailjs.send(serviceID, templateID, templateParams)
+                .then((response) => {
+                   console.log('SUCESSO!', response.status, response.text);
+                   alert('Resultados enviados com sucesso! Verifique a sua caixa de entrada.');
+                   sendButton.textContent = 'Resultados Enviados!';
+                   document.getElementById('email-note').innerHTML = '<i class="fas fa-check-circle" style="color: var(--success-color);"></i> **Resultados enviados com sucesso!** O e-mail foi enviado para si e para a docente.';
+
+                }, (error) => {
+                   console.log('FALHA...', error);
+                   alert('O envio falhou. Ocorreu um erro na comunicação com o EmailJS. Copie os resultados e envie manualmente.');
+                   sendButton.disabled = false;
+                   sendButton.textContent = 'Tentar Enviar Novamente';
+                   document.getElementById('email-note').innerHTML = '<i class="fas fa-times-circle" style="color: var(--danger-color);"></i> **O envio falhou.** Copie o texto do resultado (na caixa acima) e envie manualmente para a docente.';
+                });
+        }
+
+        window.onload = () => {
+            startScreen.classList.add('active');
+            document.getElementById('member3-block').style.display = 'none';
+        };
+    </script>
+  </body>
+</html>
